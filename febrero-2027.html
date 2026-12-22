@@ -39,7 +39,7 @@ body {
 }
 .month-header h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: clamp(23px, 5vw, 30px);
   letter-spacing: 0;
 }
 .month-header p {
@@ -73,7 +73,7 @@ body {
   border-radius: 6px;
   background: #fff;
   font-size: 13px;
-  white-space: nowrap;
+  white-space: normal;
 }
 .name span { color: var(--muted); font-weight: 700; }
 .section { padding: 18px 22px 8px; }
@@ -111,10 +111,20 @@ body {
   grid-template-columns: minmax(0, 1fr) minmax(190px, 32%);
   gap: 8px;
 }
-@media (max-width: 760px) {
-  .week-head, .item { grid-template-columns: 1fr; }
-  .meta, .assignments { justify-content: flex-start; }
+@media (max-width: 900px) {
+  .page { width: calc(100% - 20px); margin: 12px auto 24px; }
+  .month-header { padding: 22px 18px; }
+  .week-head, .item, .ministry .item { grid-template-columns: minmax(0, 1fr); }
+  .meta, .assignments { justify-content: flex-start; align-items: flex-start; }
+  .meta { gap: 6px; }
+  .assignments { flex-direction: row; flex-wrap: wrap; margin-top: 8px; width: 100%; }
+  .item > div:first-child { min-width: 0; width: 100%; }
+  .name { max-width: 100%; align-items: flex-start; }
+  .name strong { overflow-wrap: anywhere; }
+  .section { padding: 14px 16px 6px; }
+  .week-head { padding: 16px; gap: 10px; }
   .date { font-size: 21px; }
+  .detail { font-size: 14px; line-height: 1.5; }
 }
 @media print {
   body { background: white; }
