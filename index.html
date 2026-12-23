@@ -8,18 +8,29 @@
 <style>
 :root{color-scheme:light;--blue:#244d70;--teal:#287c80;--ink:#18242f;--muted:#60717d;--paper:#fff;--bg:#eaf0f3;--line:#e2eaf0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}.wrap{max-width:960px;margin:5vh auto;padding:24px}.card{background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 14px 42px #18242f1c}.hero{padding:34px;background:linear-gradient(130deg,var(--blue),var(--teal));color:#fff}.eyebrow{margin:0 0 8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}h1{margin:0;font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1}.intro{margin:12px 0 0;color:#e4f1f4}.body{padding:28px 32px}.section-title{margin:0 0 16px;font-size:1.25rem}.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.month{border:1px solid var(--line);border-radius:14px;padding:18px;min-height:140px;background:#fff}.month h3{margin:0 0 8px;font-size:1.1rem}.month p{margin:0;color:var(--muted);font-size:.94rem}.month.available{border-color:#a8d5ca;background:#f4fbf8}.month.available h3{color:var(--blue)}.status{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:5px 10px;border-radius:999px;background:#e4f4ed;color:#176447;font-size:.8rem;font-weight:700;text-decoration:none}.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#27966a}.month.pending .status{background:#f1f4f6;color:#60717d}.month.pending .status::before{background:#94a2ab}.month a:hover{text-decoration:underline}.note{margin:22px 0 0;color:var(--muted);font-size:.9rem}.footer{border-top:1px solid var(--line);padding:16px 32px;color:var(--muted);font-size:.85rem}
+.events{padding:16px 24px;background:#fff9e9;border-block:1px solid #f0d99d}.events-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.events-title{display:flex;align-items:center;gap:9px;margin:0;color:#67480b;font-size:1rem}.live-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#d64c3c;box-shadow:0 0 0 4px #d64c3c20}.event-controls{display:flex;gap:6px}.event-controls button{width:34px;height:34px;border:1px solid #e3d3a5;border-radius:50%;background:#fff;color:#67480b;font-size:18px;cursor:pointer}.event-controls button:hover{background:#fff1c5}.event-window{overflow:hidden;border-radius:10px}.event-track{display:flex;transition:transform .55s ease}.event{flex:0 0 100%;display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 14px;background:#fff;border:1px solid #f0e4c2;border-radius:10px}.event-date{flex:none;min-width:148px;color:#8a5a00;font-size:.86rem;font-weight:700}.event-name{margin:0;font-size:1rem;line-height:1.3}.event-count{margin:8px 0 0;color:#796b4a;font-size:.76rem}.event:focus{outline:3px solid #b88935;outline-offset:-3px}
 @media(max-width:700px){.wrap{margin:0 auto;padding:12px}.hero{padding:26px}.body{padding:24px}.months{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{padding:16px 24px}}
 @media(max-width:420px){.months{grid-template-columns:1fr}.month{min-height:unset}}
+@media(max-width:520px){.events{padding:14px 16px}.event{align-items:flex-start;flex-direction:column;gap:3px;padding:12px}.event-date{min-width:0}.events-top{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.event-track{transition:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <article class="card">
 <header class="hero">
-<p class="eyebrow">Vida y Ministerio Cristianos · Este Bernal</p>
-<h1>Programas de las reuniones</h1>
+<p class="eyebrow">Este Bernal</p>
+<h1>Tablero digital</h1>
 <p class="intro">Elegí un mes para consultar el programa. Los meses disponibles se pueden abrir desde acá.</p>
 </header>
+<section class="events" aria-labelledby="events-title">
+<div class="events-top"><h2 class="events-title" id="events-title"><span class="live-dot" aria-hidden="true"></span>Próximos eventos</h2><div class="event-controls"><button type="button" id="event-prev" aria-label="Evento anterior">‹</button><button type="button" id="event-next" aria-label="Evento siguiente">›</button></div></div>
+<div class="event-window" aria-live="off"><div class="event-track" id="event-track">
+<article class="event"><time class="event-date" datetime="2027-01-26/2027-01-31">26/01/2027 – 31/01/2027</time><h3 class="event-name">Visita a la congregación del superintendente de circuito</h3></article>
+<article class="event"><time class="event-date" datetime="2027-02-20">20/02/2027</time><h3 class="event-name">Asamblea de circuito con el superintendente de circuito</h3></article>
+<article class="event"><time class="event-date" datetime="2027-03-22">22/03/2027</time><h3 class="event-name">Conmemoración</h3></article>
+</div></div><p class="event-count" id="event-count">Evento 1 de 3</p>
+</section>
 <section class="body" aria-labelledby="months-heading">
 <h2 class="section-title" id="months-heading">Reunión Vida y Ministerio Cristianos</h2>
 <div class="months">
@@ -36,5 +47,33 @@
 <footer class="footer">Programa semanal · Congregación Este Bernal</footer>
 </article>
 </main>
+<script>
+(() => {
+  const track = document.getElementById('event-track');
+  const slides = [...track.children];
+  const count = document.getElementById('event-count');
+  const region = document.querySelector('.events');
+  let current = 0;
+  let timer;
+  const show = (index) => {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    count.textContent = `Evento ${current + 1} de ${slides.length}`;
+  };
+  const restart = () => {
+    clearInterval(timer);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => show(current + 1), 6000);
+    }
+  };
+  document.getElementById('event-prev').addEventListener('click', () => { show(current - 1); restart(); });
+  document.getElementById('event-next').addEventListener('click', () => { show(current + 1); restart(); });
+  region.addEventListener('mouseenter', () => clearInterval(timer));
+  region.addEventListener('mouseleave', restart);
+  region.addEventListener('focusin', () => clearInterval(timer));
+  region.addEventListener('focusout', restart);
+  restart();
+})();
+</script>
 </body>
 </html>
