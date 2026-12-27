@@ -39,7 +39,7 @@ body {
 }
 .month-header h1 {
   margin: 0;
-  font-size: clamp(23px, 5vw, 30px);
+  font-size: 30px;
   letter-spacing: 0;
 }
 .month-header p {
@@ -52,7 +52,7 @@ body {
   border-top: 0;
   page-break-inside: avoid;
 }
-.week + .week { margin-top: 28px; border-top: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: 0 5px 18px #1f29331a; }
+.week + .week { margin-top: 18px; border-top: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .week-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -73,7 +73,7 @@ body {
   border-radius: 6px;
   background: #fff;
   font-size: 13px;
-  white-space: normal;
+  white-space: nowrap;
 }
 .name span { color: var(--muted); font-weight: 700; }
 .section { padding: 18px 22px 8px; }
@@ -111,20 +111,10 @@ body {
   grid-template-columns: minmax(0, 1fr) minmax(190px, 32%);
   gap: 8px;
 }
-@media (max-width: 900px) {
-  .page { width: calc(100% - 20px); margin: 12px auto 24px; }
-  .month-header { padding: 22px 18px; }
-  .week-head, .item, .ministry .item { grid-template-columns: minmax(0, 1fr); }
-  .meta, .assignments { justify-content: flex-start; align-items: flex-start; }
-  .meta { gap: 6px; }
-  .assignments { flex-direction: row; flex-wrap: wrap; margin-top: 8px; width: 100%; }
-  .item > div:first-child { min-width: 0; width: 100%; }
-  .name { max-width: 100%; align-items: flex-start; }
-  .name strong { overflow-wrap: anywhere; }
-  .section { padding: 14px 16px 6px; }
-  .week-head { padding: 16px; gap: 10px; }
+@media (max-width: 760px) {
+  .week-head, .item { grid-template-columns: 1fr; }
+  .meta, .assignments { justify-content: flex-start; }
   .date { font-size: 21px; }
-  .detail { font-size: 14px; line-height: 1.5; }
 }
 @media print {
   body { background: white; }
@@ -146,9 +136,9 @@ body {
         <p class="reading">EZEQUIEL 19, 20</p>
       </div>
       <div class="meta">
-        
-        
-        
+        <span class="name"><span>Presidente</span><strong>Sergio Ruiz Diaz</strong></span>
+        <span class="name"><span>Oración inicial</span><strong>Sebastian Carrizo</strong></span>
+        <span class="name"><span>Oración final</span><strong>Guillermo Fonseca</strong></span>
       </div>
     </header>
     <section class="section treasures">
@@ -159,7 +149,7 @@ body {
           
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Esteban Alcoba</strong></span>
           
           
         </div>
@@ -179,7 +169,7 @@ body {
           <p class="detail">(4 mins.) Eze 20:1-10 (th lección 11).</p>
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Pablo Leiva</strong></span>
           
           
         </div>
@@ -225,7 +215,7 @@ body {
           <p class="detail">(15 mins.) Análisis con el auditorio.</p>
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Fernando Leiva</strong></span>
           
           
         </div>
@@ -235,8 +225,8 @@ body {
           <p class="detail">(30 mins.) wcg cap. 24.</p>
         </div>
         <div class="assignments">
-          
-          
+          <span class="name primary-name"><strong>Leonardo Reitano</strong></span>
+          <span class="name"><span>Acomp.</span><strong>Gonzalo Garcia</strong></span>
           
         </div>
       </div>
@@ -248,9 +238,9 @@ body {
         <p class="reading">EZEQUIEL 21, 22</p>
       </div>
       <div class="meta">
-        
-        
-        
+        <span class="name"><span>Presidente</span><strong>Guillermo Fonseca</strong></span>
+        <span class="name"><span>Oración inicial</span><strong>Nicolas Sinisterra</strong></span>
+        <span class="name"><span>Oración final</span><strong>Sergio Rodriguez</strong></span>
       </div>
     </header>
     <section class="section treasures">
@@ -261,7 +251,7 @@ body {
           
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Sebastian Carrizo</strong></span>
           
           
         </div>
@@ -271,7 +261,7 @@ body {
           
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Gonzalo Garcia</strong></span>
           
           
         </div>
@@ -327,7 +317,7 @@ body {
           <p class="detail">(15 mins.) Análisis con el auditorio.</p>
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Ruben Moreno</strong></span>
           
           
         </div>
@@ -347,8 +337,8 @@ body {
           <p class="detail">(30 mins.) wcg cap. 25.</p>
         </div>
         <div class="assignments">
-          
-          
+          <span class="name primary-name"><strong>Ariel De Marco</strong></span>
+          <span class="name"><span>Acomp.</span><strong>Luis Zarza</strong></span>
           
         </div>
       </div>
@@ -360,9 +350,9 @@ body {
         <p class="reading">EZEQUIEL 25, 26</p>
       </div>
       <div class="meta">
-        
-        
-        
+        <span class="name"><span>Presidente</span><strong>Jose Luis Sciortino</strong></span>
+        <span class="name"><span>Oración inicial</span><strong>Leonardo Reitano</strong></span>
+        <span class="name"><span>Oración final</span><strong>Colby Vertilus</strong></span>
       </div>
     </header>
     <section class="section treasures">
@@ -373,7 +363,7 @@ body {
           
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Carlos Sosa</strong></span>
           
           
         </div>
@@ -383,7 +373,7 @@ body {
           
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Nicolas Sinisterra</strong></span>
           
           
         </div>
@@ -459,7 +449,7 @@ body {
           <p class="detail">(10 mins.)</p>
         </div>
         <div class="assignments">
-          
+          <span class="name primary-name"><strong>Colby Vertilus</strong></span>
           
           
         </div>
@@ -479,8 +469,8 @@ body {
           <p class="detail">(30 mins.) wcg cap. 27.</p>
         </div>
         <div class="assignments">
-          
-          
+          <span class="name primary-name"><strong>Gustavo Varennes</strong></span>
+          <span class="name"><span>Acomp.</span><strong>Lionel Zindis</strong></span>
           
         </div>
       </div>
